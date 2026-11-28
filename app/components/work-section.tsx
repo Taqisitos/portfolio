@@ -10,6 +10,22 @@ const projects = [
     description: "Selected apps and websites.",
     detail: "I build considered digital experiences that make complex things feel simple — from portfolio sites to product interfaces.",
     tags: ["Next.js", "TypeScript", "Creative development"],
+    codingProjects: [
+      {
+        type: "iOS app",
+        title: "App Store launch",
+        status: "Preparing for launch",
+        description: "An app nearing its Apple App Store launch. Project details and preview coming soon.",
+        className: "app-preview",
+      },
+      {
+        type: "Website",
+        title: "Auto body shop website",
+        status: "Project details coming soon",
+        description: "A website for auto body shops. Project details and preview coming soon.",
+        className: "shop-preview",
+      },
+    ],
     className: "code-card",
   },
   {
@@ -45,7 +61,6 @@ export default function WorkSection() {
     <section className="work shell" id="work">
       <div className="section-heading">
         <p className="eyebrow">Selected work</p>
-        <p className="section-note">Three practices, one point of view.</p>
       </div>
       <div className="project-grid">
         {projects.map((project) => {
@@ -84,6 +99,23 @@ export default function WorkSection() {
       {selectedProject && (
         <section className={`detail-panel ${selectedProject.className}`} id={`${selectedProject.id}-details`} aria-label={`${selectedProject.type} details`}>
           <div className="detail-inner shell">
+            {selectedProject.codingProjects && (
+              <div className="detail-coding-projects">
+                {selectedProject.codingProjects.map((project, index) => (
+                  <article className="detail-coding-project" key={project.type}>
+                    <div className={`detail-project-art ${project.className}`} aria-hidden="true">
+                      <span>{project.type} preview</span>
+                    </div>
+                    <div className="detail-project-copy">
+                      <p className="eyebrow">{project.type} / 0{index + 1}</p>
+                      <h3>{project.title}</h3>
+                      <p className="detail-project-status">{project.status}</p>
+                      <p>{project.description}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
             {selectedProject.videoIds?.map((videoId, index) => (
               <div className="detail-video" key={videoId}>
                 <iframe

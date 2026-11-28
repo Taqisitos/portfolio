@@ -17,7 +17,7 @@ export default function Home() {
         <div className="hero-portrait">
           <Image
             src="/images/ion-headshot.JPG"
-            alt="Taqi Hossain smiling"
+            alt="Taqi Hossain headshot"
             fill
             preload
             sizes="(max-width: 760px) 185px, 280px"
