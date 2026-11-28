@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 const projects = [
   {
@@ -51,7 +51,6 @@ const projects = [
 
 export default function WorkSection() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selectedProject = projects.find((project) => project.id === selectedId);
 
   const toggleProject = (id: string) => {
     setSelectedId((currentId) => (currentId === id ? null : id));
@@ -67,75 +66,76 @@ export default function WorkSection() {
           const isSelected = project.id === selectedId;
 
           return (
-            <button
-              type="button"
-              className={`project ${project.className}${isSelected ? " project-selected" : ""}`}
-              id={project.id}
-              key={project.type}
-              aria-expanded={isSelected}
-              aria-controls={`${project.id}-details`}
-              onClick={() => toggleProject(project.id)}
-            >
-              <div className="project-art" aria-hidden="true">
-                {project.className === "code-card" && <><i /><i /><i /></>}
-                {project.className === "film-card" && <div className="film-sun" />}
-                {project.className === "three-d-card" && <div className="cube"><i /><i /><i /></div>}
-              </div>
-              <div className="project-copy">
-                <p className="project-type">{project.type}</p>
-                <h2>{project.title}</h2>
-                <p>{project.description}</p>
-                <span className="text-link">
-                  {isSelected ? "Close collection" : "View collection"}
-                  <svg className={`collection-caret${isSelected ? " caret-up" : ""}`} viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="m3 5 5 5 5-5" />
-                  </svg>
-                </span>
-              </div>
-            </button>
+            <Fragment key={project.type}>
+              <button
+                type="button"
+                className={`project ${project.className}${isSelected ? " project-selected" : ""}`}
+                id={project.id}
+                aria-expanded={isSelected}
+                aria-controls={`${project.id}-details`}
+                onClick={() => toggleProject(project.id)}
+              >
+                <div className="project-art" aria-hidden="true">
+                  {project.className === "code-card" && <><i /><i /><i /></>}
+                  {project.className === "film-card" && <div className="film-sun" />}
+                  {project.className === "three-d-card" && <div className="cube"><i /><i /><i /></div>}
+                </div>
+                <div className="project-copy">
+                  <p className="project-type">{project.type}</p>
+                  <h2>{project.title}</h2>
+                  <p>{project.description}</p>
+                  <span className="text-link">
+                    {isSelected ? "Close collection" : "View collection"}
+                    <svg className={`collection-caret${isSelected ? " caret-up" : ""}`} viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="m3 5 5 5 5-5" />
+                    </svg>
+                  </span>
+                </div>
+              </button>
+              {isSelected && (
+                <section className={`detail-panel ${project.className}`} id={`${project.id}-details`} aria-label={`${project.type} details`}>
+                  <div className="detail-inner shell">
+                    {project.codingProjects && (
+                      <div className="detail-coding-projects">
+                        {project.codingProjects.map((codingProject, index) => (
+                          <article className="detail-coding-project" key={codingProject.type}>
+                            <div className={`detail-project-art ${codingProject.className}`} aria-hidden="true">
+                              <span>{codingProject.type} preview</span>
+                            </div>
+                            <div className="detail-project-copy">
+                              <p className="eyebrow">{codingProject.type} / 0{index + 1}</p>
+                              <h3>{codingProject.title}</h3>
+                              <p className="detail-project-status">{codingProject.status}</p>
+                              <p>{codingProject.description}</p>
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                    )}
+                    {project.videoIds?.map((videoId, index) => (
+                      <div className="detail-video" key={videoId}>
+                        <iframe
+                          src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+                          title={`Selected film ${index + 1} by Taqi Hossain`}
+                          loading="lazy"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowFullScreen
+                        />
+                      </div>
+                    ))}
+                    <p className="eyebrow">{project.type}</p>
+                    <p className="detail-summary">{project.detail}</p>
+                    <div className="detail-meta">
+                      <p>Currently developing</p>
+                      <ul>{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+                    </div>
+                  </div>
+                </section>
+              )}
+            </Fragment>
           );
         })}
       </div>
-      {selectedProject && (
-        <section className={`detail-panel ${selectedProject.className}`} id={`${selectedProject.id}-details`} aria-label={`${selectedProject.type} details`}>
-          <div className="detail-inner shell">
-            {selectedProject.codingProjects && (
-              <div className="detail-coding-projects">
-                {selectedProject.codingProjects.map((project, index) => (
-                  <article className="detail-coding-project" key={project.type}>
-                    <div className={`detail-project-art ${project.className}`} aria-hidden="true">
-                      <span>{project.type} preview</span>
-                    </div>
-                    <div className="detail-project-copy">
-                      <p className="eyebrow">{project.type} / 0{index + 1}</p>
-                      <h3>{project.title}</h3>
-                      <p className="detail-project-status">{project.status}</p>
-                      <p>{project.description}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-            {selectedProject.videoIds?.map((videoId, index) => (
-              <div className="detail-video" key={videoId}>
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
-                  title={`Selected film ${index + 1} by Taqi Hossain`}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </div>
-            ))}
-            <p className="eyebrow">{selectedProject.type}</p>
-            <p className="detail-summary">{selectedProject.detail}</p>
-            <div className="detail-meta">
-              <p>Currently developing</p>
-              <ul>{selectedProject.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-            </div>
-          </div>
-        </section>
-      )}
     </section>
   );
 }
