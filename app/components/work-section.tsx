@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
+import Image from "next/image";
 
 const projects = [
   {
@@ -8,21 +9,33 @@ const projects = [
     type: "Code / 01",
     title: "Software projects.",
     description: "Selected apps and websites.",
-    detail: "I build considered digital experiences that make complex things feel simple — from portfolio sites to product interfaces.",
-    tags: ["Next.js", "TypeScript", "Creative development"],
     codingProjects: [
       {
         type: "iOS app",
-        title: "App Store launch",
-        status: "Preparing for launch",
-        description: "An app nearing its Apple App Store launch. Project details and preview coming soon.",
+        title: "Stopwatch Clicker",
+        status: "Available on the App Store",
+        description: "A stopwatch you can start and stop with a physical press of your device's volume button — built for moments when the screen should stay out of the way.",
+        href: "https://apps.apple.com/us/app/stopwatch-clicker/id6746083229",
+        linkLabel: "View on the App Store",
+        screenshots: [
+          { src: "/images/stopwatch-clicker/homescreen.png", alt: "Stopwatch Clicker home screen", width: 1179, height: 2556 },
+          { src: "/images/stopwatch-clicker/HomeCountdownScreen.png", alt: "Stopwatch Clicker countdown screen", width: 1179, height: 2556 },
+          { src: "/images/stopwatch-clicker/OnYourMarkScreen.png", alt: "Stopwatch Clicker on your mark screen", width: 1179, height: 2556 },
+          { src: "/images/stopwatch-clicker/RunningScreen.png", alt: "Stopwatch Clicker running stopwatch", width: 1179, height: 2556 },
+          { src: "/images/stopwatch-clicker/LongPressScreen.png", alt: "Stopwatch Clicker long press control", width: 1179, height: 2556 },
+          { src: "/images/stopwatch-clicker/SettingsScreen.png", alt: "Stopwatch Clicker settings", width: 1179, height: 2556 },
+          { src: "/images/stopwatch-clicker/HowToScreen.png", alt: "Stopwatch Clicker how-to screen", width: 1179, height: 2556 },
+        ],
         className: "app-preview",
       },
       {
         type: "Website",
-        title: "Auto body shop website",
-        status: "Project details coming soon",
-        description: "A website for auto body shops. Project details and preview coming soon.",
+        title: "Impact Bridge",
+        status: "Live product · Dashboard access required",
+        description: "A lead-consolidation platform for collision-repair shops, currently used by a Houston personal-injury firm to route vehicle-collision leads to a Houston body shop.",
+        href: "https://impact-bridge-pi.vercel.app/",
+        linkLabel: "Visit live site",
+        demoVideo: "/images/impact-bridge/ImpactBridgeDemoVideo.mp4",
         className: "shop-preview",
       },
     ],
@@ -33,8 +46,6 @@ const projects = [
     type: "Film / 02",
     title: "Films.",
     description: "Short films, dance, and work behind the lens.",
-    detail: "A growing collection of cinematic work shaped by curiosity, composition, and the small human moments that stay with us.",
-    tags: ["Direction", "Editing", "Visual storytelling"],
     videoIds: ["xa6WG4Y45PA", "xP_Pu1DEZg0", "W9MDG2lr1zM"],
     className: "film-card",
   },
@@ -43,8 +54,6 @@ const projects = [
     type: "CAD / 03",
     title: "3D modeling.",
     description: "Designs from an ongoing 3D practice.",
-    detail: "An evolving 3D practice: sculpting characters, exploring material and light, and building playful worlds from the ground up.",
-    tags: ["Blender", "Modeling", "World building"],
     className: "three-d-card",
   },
 ];
@@ -61,7 +70,7 @@ export default function WorkSection() {
       <div className="section-heading">
         <p className="eyebrow">Selected work</p>
       </div>
-      <div className="project-grid">
+      <div className={`project-grid${selectedId ? " has-selection" : ""}`}>
         {projects.map((project) => {
           const isSelected = project.id === selectedId;
 
@@ -99,14 +108,52 @@ export default function WorkSection() {
                       <div className="detail-coding-projects">
                         {project.codingProjects.map((codingProject, index) => (
                           <article className="detail-coding-project" key={codingProject.type}>
-                            <div className={`detail-project-art ${codingProject.className}`} aria-hidden="true">
-                              <span>{codingProject.type} preview</span>
-                            </div>
+                            {codingProject.demoVideo ? (
+                              <div className="product-demo-video">
+                                <video autoPlay loop muted controls playsInline preload="metadata">
+                                  <source src={codingProject.demoVideo} type="video/mp4" />
+                                  Your browser does not support this video format.
+                                </video>
+                              </div>
+                            ) : codingProject.screenshots ? (
+                              <div className="app-showcase">
+                                <div className="app-showcase-hero">
+                                  <Image
+                                    src={codingProject.screenshots[0].src}
+                                    alt={codingProject.screenshots[0].alt}
+                                    width={codingProject.screenshots[0].width}
+                                    height={codingProject.screenshots[0].height}
+                                    sizes="(max-width: 760px) 220px, 260px"
+                                    priority={isSelected}
+                                  />
+                                </div>
+                                <div className="app-screenshot-gallery" aria-label={`${codingProject.title} screenshots`}>
+                                  {codingProject.screenshots.map((screenshot) => (
+                                    <Image
+                                      className="app-screenshot"
+                                      src={screenshot.src}
+                                      alt={screenshot.alt}
+                                      width={screenshot.width}
+                                      height={screenshot.height}
+                                      sizes="150px"
+                                      key={screenshot.src}
+                                    />
+                                  ))}
+                                </div>
+                              </div>
+                            ) : (
+                              <div className={`detail-project-art ${codingProject.className}`} aria-hidden="true">
+                                <span>{codingProject.type} preview</span>
+                              </div>
+                            )}
                             <div className="detail-project-copy">
                               <p className="eyebrow">{codingProject.type} / 0{index + 1}</p>
                               <h3>{codingProject.title}</h3>
                               <p className="detail-project-status">{codingProject.status}</p>
                               <p>{codingProject.description}</p>
+                              <a className="project-action" href={codingProject.href} target="_blank" rel="noreferrer">
+                                {codingProject.linkLabel}
+                              </a>
                             </div>
                           </article>
                         ))}
@@ -123,12 +170,7 @@ export default function WorkSection() {
                         />
                       </div>
                     ))}
-                    <p className="eyebrow">{project.type}</p>
-                    <p className="detail-summary">{project.detail}</p>
-                    <div className="detail-meta">
-                      <p>Currently developing</p>
-                      <ul>{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-                    </div>
+                    {project.id === "three-d" && <p className="coming-soon">Coming soon.</p>}
                   </div>
                 </section>
               )}
