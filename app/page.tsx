@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <main>
       <nav className="nav shell nav-right" aria-label="Primary navigation">
-        <div className="nav-links"><a href="#work">Work</a><a href="#about">About</a><a href="mailto:hello@example.com">Contact</a></div>
+        <div className="nav-links"><a href="#work">Work</a><a href="#about">About</a><a href="mailto:taqi.hossain@gmail.com">Contact</a></div>
       </nav>
       <section className="hero shell" id="top">
         <p className="eyebrow">Portfolio — 2026</p>
