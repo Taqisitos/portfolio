@@ -25,8 +25,8 @@ export default function Home() {
         </div>
       </section>
       <WorkSection />
-      <section className="manifesto" id="about"><div className="shell manifesto-inner"><p className="eyebrow">A little about me</p><p className="manifesto-text">I&apos;m drawn to the space where <em>technology</em> and <em>feeling</em> meet — where an interaction can feel cinematic, and a frame can invite you in.</p><a href="mailto:hello@example.com" className="underlined-link">Let&apos;s make something together <span>↗</span></a></div></section>
-      <footer className="footer shell"><p>© {new Date().getFullYear()} Taqi Hossain</p><div><a href="#top">Instagram</a><a href="#top">LinkedIn</a><a href="#top">GitHub</a></div><a href="#top" className="back-to-top">Back to top ↑</a></footer>
+      <section className="manifesto" id="about"><div className="shell manifesto-inner"><p className="eyebrow">A little about me</p><p className="manifesto-text">I&apos;m drawn to the space where <em>technology</em> and <em>feeling</em> meet — where an interaction can feel cinematic, and a frame can invite you in.</p><a href="mailto:taqi.hossain@gmail.com" className="underlined-link">Let&apos;s make something together <span>↗</span></a></div></section>
+      <footer className="footer shell"><p>© {new Date().getFullYear()} Taqi Hossain</p><div><a href="https://www.instagram.com/taqisitos/" className="underlined-link">Instagram</a><a href="https://www.linkedin.com/in/taqi-hossain/" className="underlined-link">LinkedIn</a><a href="https://github.com/Taqisitos" className="underlined-link">GitHub</a></div><a href="https://github.com/Taqisitos" className="back-to-top">Back to top ↑</a></footer>
     </main>
   );
 }
