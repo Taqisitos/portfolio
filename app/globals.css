@@ -27,10 +27,12 @@
 .three-d-card { background:#b7999c; color:#071013; }.three-d-card .project-art { background:radial-gradient(circle at 50% 50%,#f0d4d6 0 3%,#b7999c 4% 25%,#7c5159 26% 100%); }.cube { background:#eb5160; box-shadow:20px 20px 0 #4a2b32; }.cube i { background:#4a2b32; }.cube i:nth-child(1) { background:#e2c4c7; }.cube i:nth-child(3) { background:#071013; }
 .three-d-card { background:#b7999c; }.three-d-card .project-art { background:radial-gradient(circle at 50% 50%,#f0d4d6 0 3%,#b7999c 4% 25%,#7c5159 26% 100%); }
 .manifesto { background:#21161a; }.manifesto .eyebrow,.underlined-link span { color:#eb5160; }.underlined-link { border-color:#eb5160; }
+.contact-section { padding:118px 0 122px; }.contact-intro { max-width:760px; margin:32px 0; font-family:Georgia,serif; font-size:clamp(2.3rem,5vw,4.8rem); letter-spacing:-.065em; line-height:.98; }.contact-email { display:inline-block; padding-bottom:8px; border-bottom:1px solid #eb5160; color:#f3e8e8; font-size:clamp(1.1rem,2vw,1.5rem); }.contact-email:hover { color:#eb5160; }.contact-links { display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:58px; }.contact-links a { display:inline-flex; align-items:center; gap:9px; color:#b7999c; font-size:14px; transition:color .2s; }.contact-links a:hover { color:#eb5160; }.contact-links svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.6; }.contact-links a:last-child svg { fill:currentColor; stroke:none; }
 
 .hero-portrait { position:absolute; width:clamp(280px,22vw,390px); height:clamp(280px,22vw,390px); right:17%; top:145px; overflow:hidden; border:4px solid #eb5160; border-radius:50%; box-shadow:18px 30px 35px #0008; }
 .hero-portrait img { object-fit:cover; object-position:70% 2%; transform:scale(1.25) translateX(-8%); }
 @media (max-width:760px) { .hero-portrait { width:185px; height:185px; right:-16px; top:295px; } }
+@media (max-width:760px) { .contact-section { padding:82px 0; }.contact-links { margin-top:40px; gap:16px 22px; } }
 
 .project { border:0; color:inherit; cursor:pointer; font:inherit; text-align:left; }
 .code-card.project,.three-d-card.project { color:#071013; }.film-card.project { color:#e5d8da; }
